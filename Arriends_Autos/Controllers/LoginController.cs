@@ -4,13 +4,10 @@ namespace Arriends_Autos.Controllers
 {
     public class LoginController : Controller
     {
-        // GET: Login
         public ActionResult Index()
         {
             return View();
         }
-
-        // POST: Login
         [HttpPost]
         public ActionResult Index(string username, string password)
         {

@@ -4,7 +4,6 @@ namespace Arriends_Autos.Controllers
 {
     public class ReservaController : Controller
     {
-        // GET: Reserva
         public ActionResult Reserva()
         {
             return View();
