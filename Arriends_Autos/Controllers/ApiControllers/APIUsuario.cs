@@ -7,6 +7,8 @@ using System.Web.Http;
 using Arriend_Autos.Controllers;
 using Arriend_Autos.Repositorio;
 using Arriends_Autos.Datos;
+using Arriend_Autos.Models;
+
 
 namespace Arriend_Autos.Controllers.ApiControllers
 {
@@ -266,5 +268,38 @@ namespace Arriend_Autos.Controllers.ApiControllers
                     u.Email.Equals(email.Trim(), StringComparison.OrdinalIgnoreCase));
             }
         }
+        [HttpPost]
+        [Route("login")]
+        public IHttpActionResult Login([FromBody] LoginRequest request)
+        {
+            if (request == null || string.IsNullOrEmpty(request.Cedula) || string.IsNullOrEmpty(request.Clave))
+                return BadRequest("Debe ingresar la cédula y la clave.");
+
+            var usuario = usuarioRepo.ObtenerUsuarioPorCedula(request.Cedula);
+
+            if (usuario == null)
+                return Content(HttpStatusCode.NotFound, new { mensaje = "Usuario no encontrado" });
+
+            if (usuario.Clave != request.Clave)
+                return Content(HttpStatusCode.Unauthorized, new { mensaje = "Clave incorrecta" });
+
+            if (usuario.Estado == false)
+                return Content(HttpStatusCode.Forbidden, new { mensaje = "Usuario inactivo" });
+
+            return Ok(new
+            {
+                mensaje = "Inicio de sesión exitoso",
+                usuario = new
+                {
+                    usuario.IdCliente,
+                    usuario.Nombres,
+                    usuario.Apellidos,
+                    usuario.Cedula,
+                    usuario.Email,
+                    usuario.Rol
+                }
+            });
+        }
+
     }
 }
