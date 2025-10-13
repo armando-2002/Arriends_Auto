@@ -1,0 +1,124 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reserva</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #4e73df;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+            button:hover {
+                background-color: #2e59d9;
+            }
+    </style>
+</head>
+<body>
+    <h2>Registro de Reserva</h2>
+
+    <form method="post" action="/Reserva/Guardar">
+        <div class="form-group">
+            <label>Id Reserva</label>
+            <input type="text" name="IdReserva" />
+        </div>
+        <div class="form-group">
+            <label>Id Cliente</label>
+            <input type="text" name="IdCliente" />
+        </div>
+        <div class="form-group">
+            <label>Fecha Reserva</label>
+            <input type="date" name="FechaReserva" />
+        </div>
+        <div class="form-group">
+            <label>Estado</label>
+            <select name="Estado">
+                <option value="Pendiente">Pendiente</option>
+                <option value="Confirmada">Confirmada</option>
+                <option value="Cancelada">Cancelada</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Método de Pago</label>
+            <select name="MetodoPago">
+                <option value="Efectivo">Efectivo</option>
+                <option value="Tarjeta">Tarjeta</option>
+                <option value="Transferencia">Transferencia</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Total</label>
+            <input type="number" name="Total" step="0.01" />
+        </div>
+        <button type="submit">Guardar Reserva</button>
+    </form>
+
+    <hr />
+
+    <h3>Reservas existentes</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Id Reserva</th>
+                <th>Id Cliente</th>
+                <th>Fecha Reserva</th>
+                <th>Estado</th>
+                <th>Método de Pago</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Aquí se llenarán las reservas desde el controlador -->
+        </tbody>
+    </table>
+</body>
+</html>

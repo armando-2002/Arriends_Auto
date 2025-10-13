@@ -1,0 +1,109 @@
+﻿/* Content/registrar.css */
+.registro-container {
+    margin-top: 2rem;
+}
+
+.registro-card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.registro-card-header {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border-radius: 10px 10px 0 0 !important;
+    padding: 1.5rem;
+}
+
+    .registro-card-header h3 {
+        margin-bottom: 0;
+        font-weight: 600;
+    }
+
+.registro-card-body {
+    padding: 2rem;
+}
+
+.registro-form-group {
+    margin-bottom: 1.5rem;
+}
+
+.registro-label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.registro-input {
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    padding: 0.75rem;
+    transition: all 0.3s ease;
+}
+
+    .registro-input:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+
+    .registro-input.is-valid {
+        border-color: #28a745;
+    }
+
+    .registro-input.is-invalid {
+        border-color: #dc3545;
+    }
+
+.registro-btn {
+    border-radius: 5px;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+    .registro-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+.registro-link {
+    color: #007bff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+    .registro-link:hover {
+        color: #0056b3;
+        text-decoration: underline;
+    }
+
+.registro-text-muted {
+    font-size: 0.875rem;
+    color: #6c757d !important;
+}
+
+.registro-alert {
+    border-radius: 5px;
+    border: none;
+}
+
+.registro-alert-success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.registro-alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .registro-card-body {
+        padding: 1.5rem;
+    }
+
+    .registro-container {
+        margin-top: 1rem;
+    }
+}

@@ -1,0 +1,31 @@
+﻿@{
+    Layout = "~/Views/Shared/LoginLayout.cshtml";
+    ViewBag.Title = "Login";
+}
+
+<link href="~/Content/login.css" rel="stylesheet" />
+
+<div class="login-container">
+    <h2>Iniciar Sesión</h2>
+
+    @using (Html.BeginForm("Index", "Login", FormMethod.Post))
+    {
+        <div>
+            <label>Usuario</label>
+            <input type="text" name="username" class="form-control" />
+        </div>
+
+        <div>
+            <label>Contraseña</label>
+            <input type="password" name="password" class="form-control" />
+        </div>
+
+        <br />
+        <button type="submit" class="btn btn-primary">Entrar</button>
+        
+        if (ViewBag.Error != null)
+        {
+            <p style="color:red">@ViewBag.Error</p>
+        }
+    }
+</div>

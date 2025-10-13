@@ -1,0 +1,94 @@
+﻿@model Arriends_Autos.Datos.Autos
+
+@{
+    ViewBag.Title = "Detalles - " + Model.Marca + " " + Model.Modelo;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>Detalles del Vehículo</h2>
+            <hr />
+        </div>
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-6">
+            <h3>@Model.Marca @Model.Modelo</h3>
+            <p class="text-muted">@Model.Descripcion</p>
+
+            <div class="detalles-list">
+                <div class="detalle-item">
+                    <strong>Placa:</strong> @(Model.Placa ?? "N/A")
+                </div>
+                <div class="detalle-item">
+                    <strong>Año:</strong> @(Model.Anio?.ToString() ?? "N/A")
+                </div>
+                <div class="detalle-item">
+                    <strong>Transmisión:</strong> @(Model.CajaCambios == "AT" ? "Automática" : "Manual")
+                </div>
+                <div class="detalle-item">
+                    <strong>Puertas:</strong> @(Model.CantidadPuertas?.ToString() ?? "N/A")
+                </div>
+                <div class="detalle-item">
+                    <strong>Aire Acondicionado:</strong> @(Model.AireAcondicionado ? "Sí" : "No")
+                </div>
+                <div class="detalle-item">
+                    <strong>Categoría:</strong> @(Model.Categoria ?? "General")
+                </div>
+                <div class="detalle-item">
+                    <strong>Disponible:</strong> @(Model.Disponible ? "Sí" : "No")
+                </div>
+            </div>
+
+            <div class="precio-section mt-4">
+                <h4 class="text-primary">$@Model.PrecioPorDia.ToString("N2") / día</h4>
+            </div>
+
+            <div class="acciones mt-4">
+                @if (Model.Disponible)
+                {
+                    <a href="@Url.Action("Crear", "Reserva", new { autoId = Model.IdAuto })"
+                       class="btn btn-primary btn-lg">
+                        <i class="fas fa-calendar-check"></i> Reservar Ahora
+                    </a>
+                }
+                else
+                {
+                    <button class="btn btn-secondary btn-lg" disabled>
+                        No Disponible
+                    </button>
+                }
+
+                <a href="@Url.Action("Principal", "Principal")" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left"></i> Volver
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .detalles-list {
+            margin: 20px 0;
+        }
+
+        .detalle-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+            .detalle-item:last-child {
+                border-bottom: none;
+            }
+
+        .precio-section {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+    </style>
+}

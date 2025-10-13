@@ -1,0 +1,855 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ArriendoAutosDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Autos">
+          <Key>
+            <PropertyRef Name="IdAuto" />
+          </Key>
+          <Property Name="IdAuto" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Marca" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Modelo" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Descripcion" Type="nvarchar" MaxLength="300" />
+          <Property Name="Anio" Type="int" />
+          <Property Name="PrecioPorDia" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="CajaCambios" Type="nvarchar" MaxLength="10" />
+          <Property Name="Categoria" Type="nvarchar" MaxLength="50" />
+          <Property Name="Disponible" Type="bit" />
+          <Property Name="Placa" Type="nvarchar" MaxLength="10" />
+          <Property Name="CantidadPuertas" Type="int" />
+          <Property Name="AireAcondicionado" Type="bit" />
+        </EntityType>
+        <EntityType Name="Carrito">
+          <Key>
+            <PropertyRef Name="IdCarrito" />
+          </Key>
+          <Property Name="IdCarrito" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdCliente" Type="int" />
+          <Property Name="FechaCreacion" Type="datetime" />
+          <Property Name="Total" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="Estado" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="CarritoDetalle">
+          <Key>
+            <PropertyRef Name="IdDetalle" />
+          </Key>
+          <Property Name="IdDetalle" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdCarrito" Type="int" />
+          <Property Name="IdAuto" Type="int" />
+          <Property Name="FechaInicio" Type="date" />
+          <Property Name="FechaFin" Type="date" />
+          <Property Name="PrecioUnitario" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="Subtotal" Type="decimal" Precision="21" Scale="2" StoreGeneratedPattern="Computed" />
+        </EntityType>
+        <EntityType Name="DetalleFactura">
+          <Key>
+            <PropertyRef Name="IdDetalleFactura" />
+          </Key>
+          <Property Name="IdDetalleFactura" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdFactura" Type="int" Nullable="false" />
+          <Property Name="IdAuto" Type="int" Nullable="false" />
+          <Property Name="Descripcion" Type="nvarchar" MaxLength="200" />
+          <Property Name="Cantidad" Type="int" />
+          <Property Name="PrecioUnitario" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="Subtotal" Type="decimal" Precision="21" Scale="2" StoreGeneratedPattern="Computed" />
+        </EntityType>
+        <EntityType Name="DetalleReserva">
+          <Key>
+            <PropertyRef Name="IdDetalleReserva" />
+          </Key>
+          <Property Name="IdDetalleReserva" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdReserva" Type="int" />
+          <Property Name="IdAuto" Type="int" />
+          <Property Name="FechaInicio" Type="date" Nullable="false" />
+          <Property Name="FechaFin" Type="date" Nullable="false" />
+          <Property Name="PrecioPorDia" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="Subtotal" Type="decimal" Precision="21" Scale="2" StoreGeneratedPattern="Computed" />
+        </EntityType>
+        <EntityType Name="Facturas">
+          <Key>
+            <PropertyRef Name="IdFactura" />
+          </Key>
+          <Property Name="IdFactura" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdReserva" Type="int" Nullable="false" />
+          <Property Name="IdCliente" Type="int" Nullable="false" />
+          <Property Name="NumeroFactura" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="FechaFactura" Type="datetime" />
+          <Property Name="Subtotal" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="IVA" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Total" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Estado" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="Imagenes">
+          <Key>
+            <PropertyRef Name="IdImagen" />
+          </Key>
+          <Property Name="IdImagen" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdAuto" Type="int" />
+          <Property Name="UrlImagen" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="Descripcion" Type="nvarchar" MaxLength="150" />
+        </EntityType>
+        <EntityType Name="Pagos">
+          <Key>
+            <PropertyRef Name="IdPago" />
+          </Key>
+          <Property Name="IdPago" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdReserva" Type="int" />
+          <Property Name="Monto" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Metodo" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="FechaPago" Type="datetime" />
+          <Property Name="Estado" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="Reservas">
+          <Key>
+            <PropertyRef Name="IdReserva" />
+          </Key>
+          <Property Name="IdReserva" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdCliente" Type="int" />
+          <Property Name="FechaReserva" Type="datetime" />
+          <Property Name="Estado" Type="nvarchar" MaxLength="20" />
+          <Property Name="MetodoPago" Type="nvarchar" MaxLength="50" />
+          <Property Name="Total" Type="decimal" Precision="10" Scale="2" />
+        </EntityType>
+        <EntityType Name="Usuarios">
+          <Key>
+            <PropertyRef Name="IdCliente" />
+          </Key>
+          <Property Name="IdCliente" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombres" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Apellidos" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Cedula" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Telefono" Type="nvarchar" MaxLength="20" />
+          <Property Name="Direccion" Type="nvarchar" MaxLength="200" />
+          <Property Name="FechaRegistro" Type="datetime" />
+          <Property Name="Estado" Type="bit" />
+          <Property Name="Clave" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="Rol" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__Carrito__IdClien__45F365D3">
+          <End Role="Usuarios" Type="Self.Usuarios" Multiplicity="0..1" />
+          <End Role="Carrito" Type="Self.Carrito" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuarios">
+              <PropertyRef Name="IdCliente" />
+            </Principal>
+            <Dependent Role="Carrito">
+              <PropertyRef Name="IdCliente" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CarritoDe__IdAut__4CA06362">
+          <End Role="Autos" Type="Self.Autos" Multiplicity="0..1" />
+          <End Role="CarritoDetalle" Type="Self.CarritoDetalle" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Autos">
+              <PropertyRef Name="IdAuto" />
+            </Principal>
+            <Dependent Role="CarritoDetalle">
+              <PropertyRef Name="IdAuto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CarritoDe__IdCar__4BAC3F29">
+          <End Role="Carrito" Type="Self.Carrito" Multiplicity="0..1" />
+          <End Role="CarritoDetalle" Type="Self.CarritoDetalle" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Carrito">
+              <PropertyRef Name="IdCarrito" />
+            </Principal>
+            <Dependent Role="CarritoDetalle">
+              <PropertyRef Name="IdCarrito" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DetalleRe__IdAut__5535A963">
+          <End Role="Autos" Type="Self.Autos" Multiplicity="0..1" />
+          <End Role="DetalleReserva" Type="Self.DetalleReserva" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Autos">
+              <PropertyRef Name="IdAuto" />
+            </Principal>
+            <Dependent Role="DetalleReserva">
+              <PropertyRef Name="IdAuto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DetalleRe__IdRes__5441852A">
+          <End Role="Reservas" Type="Self.Reservas" Multiplicity="0..1" />
+          <End Role="DetalleReserva" Type="Self.DetalleReserva" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Reservas">
+              <PropertyRef Name="IdReserva" />
+            </Principal>
+            <Dependent Role="DetalleReserva">
+              <PropertyRef Name="IdReserva" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ImagenesS__IdAut__4316F928">
+          <End Role="Autos" Type="Self.Autos" Multiplicity="0..1" />
+          <End Role="Imagenes" Type="Self.Imagenes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Autos">
+              <PropertyRef Name="IdAuto" />
+            </Principal>
+            <Dependent Role="Imagenes">
+              <PropertyRef Name="IdAuto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Pagos__IdReserva__5812160E">
+          <End Role="Reservas" Type="Self.Reservas" Multiplicity="0..1" />
+          <End Role="Pagos" Type="Self.Pagos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Reservas">
+              <PropertyRef Name="IdReserva" />
+            </Principal>
+            <Dependent Role="Pagos">
+              <PropertyRef Name="IdReserva" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Reservas__IdClie__4F7CD00D">
+          <End Role="Usuarios" Type="Self.Usuarios" Multiplicity="0..1" />
+          <End Role="Reservas" Type="Self.Reservas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuarios">
+              <PropertyRef Name="IdCliente" />
+            </Principal>
+            <Dependent Role="Reservas">
+              <PropertyRef Name="IdCliente" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DetalleFactura_Auto">
+          <End Role="Autos" Type="Self.Autos" Multiplicity="1" />
+          <End Role="DetalleFactura" Type="Self.DetalleFactura" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Autos">
+              <PropertyRef Name="IdAuto" />
+            </Principal>
+            <Dependent Role="DetalleFactura">
+              <PropertyRef Name="IdAuto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DetalleFactura_Factura">
+          <End Role="Facturas" Type="Self.Facturas" Multiplicity="1" />
+          <End Role="DetalleFactura" Type="Self.DetalleFactura" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Facturas">
+              <PropertyRef Name="IdFactura" />
+            </Principal>
+            <Dependent Role="DetalleFactura">
+              <PropertyRef Name="IdFactura" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Facturas_Cliente">
+          <End Role="Usuarios" Type="Self.Usuarios" Multiplicity="1" />
+          <End Role="Facturas" Type="Self.Facturas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuarios">
+              <PropertyRef Name="IdCliente" />
+            </Principal>
+            <Dependent Role="Facturas">
+              <PropertyRef Name="IdCliente" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Facturas_Reserva">
+          <End Role="Reservas" Type="Self.Reservas" Multiplicity="1" />
+          <End Role="Facturas" Type="Self.Facturas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Reservas">
+              <PropertyRef Name="IdReserva" />
+            </Principal>
+            <Dependent Role="Facturas">
+              <PropertyRef Name="IdReserva" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ArriendoAutosDBModelStoreContainer">
+          <EntitySet Name="Autos" EntityType="Self.Autos" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Carrito" EntityType="Self.Carrito" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CarritoDetalle" EntityType="Self.CarritoDetalle" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DetalleFactura" EntityType="Self.DetalleFactura" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DetalleReserva" EntityType="Self.DetalleReserva" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Facturas" EntityType="Self.Facturas" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Imagenes" EntityType="Self.Imagenes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Pagos" EntityType="Self.Pagos" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Reservas" EntityType="Self.Reservas" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Usuarios" EntityType="Self.Usuarios" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Carrito__IdClien__45F365D3" Association="Self.FK__Carrito__IdClien__45F365D3">
+            <End Role="Usuarios" EntitySet="Usuarios" />
+            <End Role="Carrito" EntitySet="Carrito" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CarritoDe__IdAut__4CA06362" Association="Self.FK__CarritoDe__IdAut__4CA06362">
+            <End Role="Autos" EntitySet="Autos" />
+            <End Role="CarritoDetalle" EntitySet="CarritoDetalle" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CarritoDe__IdCar__4BAC3F29" Association="Self.FK__CarritoDe__IdCar__4BAC3F29">
+            <End Role="Carrito" EntitySet="Carrito" />
+            <End Role="CarritoDetalle" EntitySet="CarritoDetalle" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DetalleRe__IdAut__5535A963" Association="Self.FK__DetalleRe__IdAut__5535A963">
+            <End Role="Autos" EntitySet="Autos" />
+            <End Role="DetalleReserva" EntitySet="DetalleReserva" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DetalleRe__IdRes__5441852A" Association="Self.FK__DetalleRe__IdRes__5441852A">
+            <End Role="Reservas" EntitySet="Reservas" />
+            <End Role="DetalleReserva" EntitySet="DetalleReserva" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ImagenesS__IdAut__4316F928" Association="Self.FK__ImagenesS__IdAut__4316F928">
+            <End Role="Autos" EntitySet="Autos" />
+            <End Role="Imagenes" EntitySet="Imagenes" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Pagos__IdReserva__5812160E" Association="Self.FK__Pagos__IdReserva__5812160E">
+            <End Role="Reservas" EntitySet="Reservas" />
+            <End Role="Pagos" EntitySet="Pagos" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Reservas__IdClie__4F7CD00D" Association="Self.FK__Reservas__IdClie__4F7CD00D">
+            <End Role="Usuarios" EntitySet="Usuarios" />
+            <End Role="Reservas" EntitySet="Reservas" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DetalleFactura_Auto" Association="Self.FK_DetalleFactura_Auto">
+            <End Role="Autos" EntitySet="Autos" />
+            <End Role="DetalleFactura" EntitySet="DetalleFactura" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DetalleFactura_Factura" Association="Self.FK_DetalleFactura_Factura">
+            <End Role="Facturas" EntitySet="Facturas" />
+            <End Role="DetalleFactura" EntitySet="DetalleFactura" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Facturas_Cliente" Association="Self.FK_Facturas_Cliente">
+            <End Role="Usuarios" EntitySet="Usuarios" />
+            <End Role="Facturas" EntitySet="Facturas" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Facturas_Reserva" Association="Self.FK_Facturas_Reserva">
+            <End Role="Reservas" EntitySet="Reservas" />
+            <End Role="Facturas" EntitySet="Facturas" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ArriendoAutosDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Carrito">
+          <Key>
+            <PropertyRef Name="IdCarrito" />
+          </Key>
+          <Property Name="IdCarrito" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdCliente" Type="Int32" />
+          <Property Name="FechaCreacion" Type="DateTime" Precision="3" />
+          <Property Name="Total" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="Estado" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="CarritoDetalle" Relationship="Self.FK__CarritoDe__IdCar__4BAC3F29" FromRole="Carrito" ToRole="CarritoDetalle" />
+          <NavigationProperty Name="Usuarios" Relationship="ArriendoAutosDBModel.FK__Carrito__IdClien__45F365D31" FromRole="Carrito" ToRole="Usuarios" />
+        </EntityType>
+        <EntityType Name="CarritoDetalle">
+          <Key>
+            <PropertyRef Name="IdDetalle" />
+          </Key>
+          <Property Name="IdDetalle" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdCarrito" Type="Int32" />
+          <Property Name="IdAuto" Type="Int32" />
+          <Property Name="FechaInicio" Type="DateTime" Precision="0" />
+          <Property Name="FechaFin" Type="DateTime" Precision="0" />
+          <Property Name="PrecioUnitario" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="Subtotal" Type="Decimal" Precision="21" Scale="2" annotation:StoreGeneratedPattern="Computed" />
+          <NavigationProperty Name="Carrito" Relationship="Self.FK__CarritoDe__IdCar__4BAC3F29" FromRole="CarritoDetalle" ToRole="Carrito" />
+          <NavigationProperty Name="Autos" Relationship="ArriendoAutosDBModel.FK__CarritoDe__IdAut__4CA06362" FromRole="CarritoDetalle" ToRole="Autos" />
+        </EntityType>
+        <EntityType Name="DetalleReserva">
+          <Key>
+            <PropertyRef Name="IdDetalleReserva" />
+          </Key>
+          <Property Name="IdDetalleReserva" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdReserva" Type="Int32" />
+          <Property Name="IdAuto" Type="Int32" />
+          <Property Name="FechaInicio" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="FechaFin" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="PrecioPorDia" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="Subtotal" Type="Decimal" Precision="21" Scale="2" annotation:StoreGeneratedPattern="Computed" />
+          <NavigationProperty Name="Reservas" Relationship="Self.FK__DetalleRe__IdRes__5441852A" FromRole="DetalleReserva" ToRole="Reservas" />
+          <NavigationProperty Name="Autos" Relationship="ArriendoAutosDBModel.FK__DetalleRe__IdAut__5535A963" FromRole="DetalleReserva" ToRole="Autos" />
+        </EntityType>
+        <EntityType Name="Pagos">
+          <Key>
+            <PropertyRef Name="IdPago" />
+          </Key>
+          <Property Name="IdPago" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdReserva" Type="Int32" />
+          <Property Name="Monto" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Metodo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="FechaPago" Type="DateTime" Precision="3" />
+          <Property Name="Estado" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Reservas" Relationship="Self.FK__Pagos__IdReserva__5812160E" FromRole="Pagos" ToRole="Reservas" />
+        </EntityType>
+        <EntityType Name="Reservas">
+          <Key>
+            <PropertyRef Name="IdReserva" />
+          </Key>
+          <Property Name="IdReserva" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdCliente" Type="Int32" />
+          <Property Name="FechaReserva" Type="DateTime" Precision="3" />
+          <Property Name="Estado" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="MetodoPago" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Total" Type="Decimal" Precision="10" Scale="2" />
+          <NavigationProperty Name="DetalleReserva" Relationship="Self.FK__DetalleRe__IdRes__5441852A" FromRole="Reservas" ToRole="DetalleReserva" />
+          <NavigationProperty Name="Pagos" Relationship="Self.FK__Pagos__IdReserva__5812160E" FromRole="Reservas" ToRole="Pagos" />
+          <NavigationProperty Name="Usuarios" Relationship="ArriendoAutosDBModel.FK__Reservas__IdClie__4F7CD00D1" FromRole="Reservas" ToRole="Usuarios" />
+          <NavigationProperty Name="Facturas" Relationship="ArriendoAutosDBModel.FK_Facturas_Reserva" FromRole="Reservas" ToRole="Facturas" />
+        </EntityType>
+        <Association Name="FK__CarritoDe__IdCar__4BAC3F29">
+          <End Role="Carrito" Type="Self.Carrito" Multiplicity="0..1" />
+          <End Role="CarritoDetalle" Type="Self.CarritoDetalle" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Carrito">
+              <PropertyRef Name="IdCarrito" />
+            </Principal>
+            <Dependent Role="CarritoDetalle">
+              <PropertyRef Name="IdCarrito" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DetalleRe__IdRes__5441852A">
+          <End Role="Reservas" Type="Self.Reservas" Multiplicity="0..1" />
+          <End Role="DetalleReserva" Type="Self.DetalleReserva" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Reservas">
+              <PropertyRef Name="IdReserva" />
+            </Principal>
+            <Dependent Role="DetalleReserva">
+              <PropertyRef Name="IdReserva" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Pagos__IdReserva__5812160E">
+          <End Role="Reservas" Type="Self.Reservas" Multiplicity="0..1" />
+          <End Role="Pagos" Type="Self.Pagos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Reservas">
+              <PropertyRef Name="IdReserva" />
+            </Principal>
+            <Dependent Role="Pagos">
+              <PropertyRef Name="IdReserva" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ArriendoAutosDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Carrito" EntityType="Self.Carrito" />
+          <EntitySet Name="CarritoDetalle" EntityType="Self.CarritoDetalle" />
+          <EntitySet Name="DetalleReserva" EntityType="Self.DetalleReserva" />
+          <EntitySet Name="Pagos" EntityType="Self.Pagos" />
+          <EntitySet Name="Reservas" EntityType="Self.Reservas" />
+          <AssociationSet Name="FK__CarritoDe__IdCar__4BAC3F29" Association="Self.FK__CarritoDe__IdCar__4BAC3F29">
+            <End Role="Carrito" EntitySet="Carrito" />
+            <End Role="CarritoDetalle" EntitySet="CarritoDetalle" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DetalleRe__IdRes__5441852A" Association="Self.FK__DetalleRe__IdRes__5441852A">
+            <End Role="Reservas" EntitySet="Reservas" />
+            <End Role="DetalleReserva" EntitySet="DetalleReserva" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Pagos__IdReserva__5812160E" Association="Self.FK__Pagos__IdReserva__5812160E">
+            <End Role="Reservas" EntitySet="Reservas" />
+            <End Role="Pagos" EntitySet="Pagos" />
+          </AssociationSet>
+          <EntitySet Name="Imagenes" EntityType="ArriendoAutosDBModel.Imagenes" />
+          <EntitySet Name="Usuarios" EntityType="ArriendoAutosDBModel.Usuarios" />
+          <AssociationSet Name="FK__Carrito__IdClien__45F365D31" Association="ArriendoAutosDBModel.FK__Carrito__IdClien__45F365D31">
+            <End Role="Usuarios" EntitySet="Usuarios" />
+            <End Role="Carrito" EntitySet="Carrito" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Reservas__IdClie__4F7CD00D1" Association="ArriendoAutosDBModel.FK__Reservas__IdClie__4F7CD00D1">
+            <End Role="Usuarios" EntitySet="Usuarios" />
+            <End Role="Reservas" EntitySet="Reservas" />
+          </AssociationSet>
+          <EntitySet Name="Autos" EntityType="ArriendoAutosDBModel.Autos" />
+          <AssociationSet Name="FK__CarritoDe__IdAut__4CA06362" Association="ArriendoAutosDBModel.FK__CarritoDe__IdAut__4CA06362">
+            <End Role="Autos" EntitySet="Autos" />
+            <End Role="CarritoDetalle" EntitySet="CarritoDetalle" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DetalleRe__IdAut__5535A963" Association="ArriendoAutosDBModel.FK__DetalleRe__IdAut__5535A963">
+            <End Role="Autos" EntitySet="Autos" />
+            <End Role="DetalleReserva" EntitySet="DetalleReserva" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ImagenesS__IdAut__4316F928" Association="ArriendoAutosDBModel.FK__ImagenesS__IdAut__4316F928">
+            <End Role="Autos" EntitySet="Autos" />
+            <End Role="Imagenes" EntitySet="Imagenes" />
+          </AssociationSet>
+          <EntitySet Name="DetalleFactura" EntityType="ArriendoAutosDBModel.DetalleFactura" />
+          <EntitySet Name="Facturas" EntityType="ArriendoAutosDBModel.Facturas" />
+          <AssociationSet Name="FK_DetalleFactura_Auto" Association="ArriendoAutosDBModel.FK_DetalleFactura_Auto">
+            <End Role="Autos" EntitySet="Autos" />
+            <End Role="DetalleFactura" EntitySet="DetalleFactura" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DetalleFactura_Factura" Association="ArriendoAutosDBModel.FK_DetalleFactura_Factura">
+            <End Role="Facturas" EntitySet="Facturas" />
+            <End Role="DetalleFactura" EntitySet="DetalleFactura" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Facturas_Cliente" Association="ArriendoAutosDBModel.FK_Facturas_Cliente">
+            <End Role="Usuarios" EntitySet="Usuarios" />
+            <End Role="Facturas" EntitySet="Facturas" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Facturas_Reserva" Association="ArriendoAutosDBModel.FK_Facturas_Reserva">
+            <End Role="Reservas" EntitySet="Reservas" />
+            <End Role="Facturas" EntitySet="Facturas" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Imagenes">
+          <Key>
+            <PropertyRef Name="IdImagen" />
+          </Key>
+          <Property Name="IdImagen" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdAuto" Type="Int32" />
+          <Property Name="UrlImagen" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Descripcion" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Autos" Relationship="ArriendoAutosDBModel.FK__ImagenesS__IdAut__4316F928" FromRole="Imagenes" ToRole="Autos" />
+        </EntityType>
+        <EntityType Name="Usuarios">
+          <Key>
+            <PropertyRef Name="IdCliente" />
+          </Key>
+          <Property Name="IdCliente" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombres" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Apellidos" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Cedula" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Telefono" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Direccion" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="FechaRegistro" Type="DateTime" Precision="3" />
+          <Property Name="Estado" Type="Boolean" />
+          <Property Name="Clave" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Rol" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Carrito" Relationship="ArriendoAutosDBModel.FK__Carrito__IdClien__45F365D31" FromRole="Usuarios" ToRole="Carrito" />
+          <NavigationProperty Name="Reservas" Relationship="ArriendoAutosDBModel.FK__Reservas__IdClie__4F7CD00D1" FromRole="Usuarios" ToRole="Reservas" />
+          <NavigationProperty Name="Facturas" Relationship="ArriendoAutosDBModel.FK_Facturas_Cliente" FromRole="Usuarios" ToRole="Facturas" />
+        </EntityType>
+        <Association Name="FK__Carrito__IdClien__45F365D31">
+          <End Type="ArriendoAutosDBModel.Usuarios" Role="Usuarios" Multiplicity="0..1" />
+          <End Type="ArriendoAutosDBModel.Carrito" Role="Carrito" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuarios">
+              <PropertyRef Name="IdCliente" />
+            </Principal>
+            <Dependent Role="Carrito">
+              <PropertyRef Name="IdCliente" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Reservas__IdClie__4F7CD00D1">
+          <End Type="ArriendoAutosDBModel.Usuarios" Role="Usuarios" Multiplicity="0..1" />
+          <End Type="ArriendoAutosDBModel.Reservas" Role="Reservas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuarios">
+              <PropertyRef Name="IdCliente" />
+            </Principal>
+            <Dependent Role="Reservas">
+              <PropertyRef Name="IdCliente" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Autos">
+          <Key>
+            <PropertyRef Name="IdAuto" />
+          </Key>
+          <Property Name="IdAuto" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Marca" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Modelo" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Descripcion" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="Anio" Type="Int32" />
+          <Property Name="PrecioPorDia" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+          <Property Name="CajaCambios" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Categoria" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Disponible" Type="Boolean" />
+          <Property Name="Placa" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="CantidadPuertas" Type="Int32" />
+          <Property Name="AireAcondicionado" Type="Boolean" />
+          <NavigationProperty Name="CarritoDetalle" Relationship="ArriendoAutosDBModel.FK__CarritoDe__IdAut__4CA06362" FromRole="Autos" ToRole="CarritoDetalle" />
+          <NavigationProperty Name="DetalleReserva" Relationship="ArriendoAutosDBModel.FK__DetalleRe__IdAut__5535A963" FromRole="Autos" ToRole="DetalleReserva" />
+          <NavigationProperty Name="Imagenes" Relationship="ArriendoAutosDBModel.FK__ImagenesS__IdAut__4316F928" FromRole="Autos" ToRole="Imagenes" />
+          <NavigationProperty Name="DetalleFactura" Relationship="ArriendoAutosDBModel.FK_DetalleFactura_Auto" FromRole="Autos" ToRole="DetalleFactura" />
+        </EntityType>
+        <Association Name="FK__CarritoDe__IdAut__4CA06362">
+          <End Type="ArriendoAutosDBModel.Autos" Role="Autos" Multiplicity="0..1" />
+          <End Type="ArriendoAutosDBModel.CarritoDetalle" Role="CarritoDetalle" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Autos">
+              <PropertyRef Name="IdAuto" />
+            </Principal>
+            <Dependent Role="CarritoDetalle">
+              <PropertyRef Name="IdAuto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DetalleRe__IdAut__5535A963">
+          <End Type="ArriendoAutosDBModel.Autos" Role="Autos" Multiplicity="0..1" />
+          <End Type="ArriendoAutosDBModel.DetalleReserva" Role="DetalleReserva" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Autos">
+              <PropertyRef Name="IdAuto" />
+            </Principal>
+            <Dependent Role="DetalleReserva">
+              <PropertyRef Name="IdAuto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ImagenesS__IdAut__4316F928">
+          <End Type="ArriendoAutosDBModel.Autos" Role="Autos" Multiplicity="0..1" />
+          <End Type="ArriendoAutosDBModel.Imagenes" Role="Imagenes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Autos">
+              <PropertyRef Name="IdAuto" />
+            </Principal>
+            <Dependent Role="Imagenes">
+              <PropertyRef Name="IdAuto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="DetalleFactura">
+          <Key>
+            <PropertyRef Name="IdDetalleFactura" />
+          </Key>
+          <Property Name="IdDetalleFactura" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdFactura" Type="Int32" Nullable="false" />
+          <Property Name="IdAuto" Type="Int32" Nullable="false" />
+          <Property Name="Descripcion" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Cantidad" Type="Int32" />
+          <Property Name="PrecioUnitario" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="Subtotal" Type="Decimal" Precision="21" Scale="2" annotation:StoreGeneratedPattern="Computed" />
+          <NavigationProperty Name="Autos" Relationship="ArriendoAutosDBModel.FK_DetalleFactura_Auto" FromRole="DetalleFactura" ToRole="Autos" />
+          <NavigationProperty Name="Facturas" Relationship="ArriendoAutosDBModel.FK_DetalleFactura_Factura" FromRole="DetalleFactura" ToRole="Facturas" />
+        </EntityType>
+        <EntityType Name="Facturas">
+          <Key>
+            <PropertyRef Name="IdFactura" />
+          </Key>
+          <Property Name="IdFactura" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdReserva" Type="Int32" Nullable="false" />
+          <Property Name="IdCliente" Type="Int32" Nullable="false" />
+          <Property Name="NumeroFactura" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="FechaFactura" Type="DateTime" Precision="3" />
+          <Property Name="Subtotal" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+          <Property Name="IVA" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+          <Property Name="Total" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+          <Property Name="Estado" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="DetalleFactura" Relationship="ArriendoAutosDBModel.FK_DetalleFactura_Factura" FromRole="Facturas" ToRole="DetalleFactura" />
+          <NavigationProperty Name="Usuarios" Relationship="ArriendoAutosDBModel.FK_Facturas_Cliente" FromRole="Facturas" ToRole="Usuarios" />
+          <NavigationProperty Name="Reservas" Relationship="ArriendoAutosDBModel.FK_Facturas_Reserva" FromRole="Facturas" ToRole="Reservas" />
+        </EntityType>
+        <Association Name="FK_DetalleFactura_Auto">
+          <End Type="ArriendoAutosDBModel.Autos" Role="Autos" Multiplicity="1" />
+          <End Type="ArriendoAutosDBModel.DetalleFactura" Role="DetalleFactura" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Autos">
+              <PropertyRef Name="IdAuto" />
+            </Principal>
+            <Dependent Role="DetalleFactura">
+              <PropertyRef Name="IdAuto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DetalleFactura_Factura">
+          <End Type="ArriendoAutosDBModel.Facturas" Role="Facturas" Multiplicity="1" />
+          <End Type="ArriendoAutosDBModel.DetalleFactura" Role="DetalleFactura" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Facturas">
+              <PropertyRef Name="IdFactura" />
+            </Principal>
+            <Dependent Role="DetalleFactura">
+              <PropertyRef Name="IdFactura" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Facturas_Cliente">
+          <End Type="ArriendoAutosDBModel.Usuarios" Role="Usuarios" Multiplicity="1" />
+          <End Type="ArriendoAutosDBModel.Facturas" Role="Facturas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuarios">
+              <PropertyRef Name="IdCliente" />
+            </Principal>
+            <Dependent Role="Facturas">
+              <PropertyRef Name="IdCliente" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Facturas_Reserva">
+          <End Type="ArriendoAutosDBModel.Reservas" Role="Reservas" Multiplicity="1" />
+          <End Type="ArriendoAutosDBModel.Facturas" Role="Facturas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Reservas">
+              <PropertyRef Name="IdReserva" />
+            </Principal>
+            <Dependent Role="Facturas">
+              <PropertyRef Name="IdReserva" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ArriendoAutosDBModelStoreContainer" CdmEntityContainer="ArriendoAutosDBEntities">
+          <EntitySetMapping Name="Carrito">
+            <EntityTypeMapping TypeName="ArriendoAutosDBModel.Carrito">
+              <MappingFragment StoreEntitySet="Carrito">
+                <ScalarProperty Name="IdCarrito" ColumnName="IdCarrito" />
+                <ScalarProperty Name="IdCliente" ColumnName="IdCliente" />
+                <ScalarProperty Name="FechaCreacion" ColumnName="FechaCreacion" />
+                <ScalarProperty Name="Total" ColumnName="Total" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CarritoDetalle">
+            <EntityTypeMapping TypeName="ArriendoAutosDBModel.CarritoDetalle">
+              <MappingFragment StoreEntitySet="CarritoDetalle">
+                <ScalarProperty Name="IdDetalle" ColumnName="IdDetalle" />
+                <ScalarProperty Name="IdCarrito" ColumnName="IdCarrito" />
+                <ScalarProperty Name="IdAuto" ColumnName="IdAuto" />
+                <ScalarProperty Name="FechaInicio" ColumnName="FechaInicio" />
+                <ScalarProperty Name="FechaFin" ColumnName="FechaFin" />
+                <ScalarProperty Name="PrecioUnitario" ColumnName="PrecioUnitario" />
+                <ScalarProperty Name="Subtotal" ColumnName="Subtotal" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DetalleReserva">
+            <EntityTypeMapping TypeName="ArriendoAutosDBModel.DetalleReserva">
+              <MappingFragment StoreEntitySet="DetalleReserva">
+                <ScalarProperty Name="IdDetalleReserva" ColumnName="IdDetalleReserva" />
+                <ScalarProperty Name="IdReserva" ColumnName="IdReserva" />
+                <ScalarProperty Name="IdAuto" ColumnName="IdAuto" />
+                <ScalarProperty Name="FechaInicio" ColumnName="FechaInicio" />
+                <ScalarProperty Name="FechaFin" ColumnName="FechaFin" />
+                <ScalarProperty Name="PrecioPorDia" ColumnName="PrecioPorDia" />
+                <ScalarProperty Name="Subtotal" ColumnName="Subtotal" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Pagos">
+            <EntityTypeMapping TypeName="ArriendoAutosDBModel.Pagos">
+              <MappingFragment StoreEntitySet="Pagos">
+                <ScalarProperty Name="IdPago" ColumnName="IdPago" />
+                <ScalarProperty Name="IdReserva" ColumnName="IdReserva" />
+                <ScalarProperty Name="Monto" ColumnName="Monto" />
+                <ScalarProperty Name="Metodo" ColumnName="Metodo" />
+                <ScalarProperty Name="FechaPago" ColumnName="FechaPago" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Reservas">
+            <EntityTypeMapping TypeName="ArriendoAutosDBModel.Reservas">
+              <MappingFragment StoreEntitySet="Reservas">
+                <ScalarProperty Name="IdReserva" ColumnName="IdReserva" />
+                <ScalarProperty Name="IdCliente" ColumnName="IdCliente" />
+                <ScalarProperty Name="FechaReserva" ColumnName="FechaReserva" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="MetodoPago" ColumnName="MetodoPago" />
+                <ScalarProperty Name="Total" ColumnName="Total" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Imagenes">
+            <EntityTypeMapping TypeName="ArriendoAutosDBModel.Imagenes">
+              <MappingFragment StoreEntitySet="Imagenes">
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="UrlImagen" ColumnName="UrlImagen" />
+                <ScalarProperty Name="IdAuto" ColumnName="IdAuto" />
+                <ScalarProperty Name="IdImagen" ColumnName="IdImagen" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Usuarios">
+            <EntityTypeMapping TypeName="ArriendoAutosDBModel.Usuarios">
+              <MappingFragment StoreEntitySet="Usuarios">
+                <ScalarProperty Name="Rol" ColumnName="Rol" />
+                <ScalarProperty Name="Clave" ColumnName="Clave" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="FechaRegistro" ColumnName="FechaRegistro" />
+                <ScalarProperty Name="Direccion" ColumnName="Direccion" />
+                <ScalarProperty Name="Telefono" ColumnName="Telefono" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Cedula" ColumnName="Cedula" />
+                <ScalarProperty Name="Apellidos" ColumnName="Apellidos" />
+                <ScalarProperty Name="Nombres" ColumnName="Nombres" />
+                <ScalarProperty Name="IdCliente" ColumnName="IdCliente" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Autos">
+            <EntityTypeMapping TypeName="ArriendoAutosDBModel.Autos">
+              <MappingFragment StoreEntitySet="Autos">
+                <ScalarProperty Name="AireAcondicionado" ColumnName="AireAcondicionado" />
+                <ScalarProperty Name="CantidadPuertas" ColumnName="CantidadPuertas" />
+                <ScalarProperty Name="Placa" ColumnName="Placa" />
+                <ScalarProperty Name="Disponible" ColumnName="Disponible" />
+                <ScalarProperty Name="Categoria" ColumnName="Categoria" />
+                <ScalarProperty Name="CajaCambios" ColumnName="CajaCambios" />
+                <ScalarProperty Name="PrecioPorDia" ColumnName="PrecioPorDia" />
+                <ScalarProperty Name="Anio" ColumnName="Anio" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="Modelo" ColumnName="Modelo" />
+                <ScalarProperty Name="Marca" ColumnName="Marca" />
+                <ScalarProperty Name="IdAuto" ColumnName="IdAuto" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DetalleFactura">
+            <EntityTypeMapping TypeName="ArriendoAutosDBModel.DetalleFactura">
+              <MappingFragment StoreEntitySet="DetalleFactura">
+                <ScalarProperty Name="Subtotal" ColumnName="Subtotal" />
+                <ScalarProperty Name="PrecioUnitario" ColumnName="PrecioUnitario" />
+                <ScalarProperty Name="Cantidad" ColumnName="Cantidad" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="IdAuto" ColumnName="IdAuto" />
+                <ScalarProperty Name="IdFactura" ColumnName="IdFactura" />
+                <ScalarProperty Name="IdDetalleFactura" ColumnName="IdDetalleFactura" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Facturas">
+            <EntityTypeMapping TypeName="ArriendoAutosDBModel.Facturas">
+              <MappingFragment StoreEntitySet="Facturas">
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="Total" ColumnName="Total" />
+                <ScalarProperty Name="IVA" ColumnName="IVA" />
+                <ScalarProperty Name="Subtotal" ColumnName="Subtotal" />
+                <ScalarProperty Name="FechaFactura" ColumnName="FechaFactura" />
+                <ScalarProperty Name="NumeroFactura" ColumnName="NumeroFactura" />
+                <ScalarProperty Name="IdCliente" ColumnName="IdCliente" />
+                <ScalarProperty Name="IdReserva" ColumnName="IdReserva" />
+                <ScalarProperty Name="IdFactura" ColumnName="IdFactura" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Ninguno" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

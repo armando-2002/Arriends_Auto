@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="814da678b8144035a6e450aaddf9fd9f" Name="Diagram1">
+        <EntityTypeShape EntityType="ArriendoAutosDBModel.Carrito" Width="1.5" PointX="3" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ArriendoAutosDBModel.CarritoDetalle" Width="1.5" PointX="5.25" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ArriendoAutosDBModel.DetalleReserva" Width="1.5" PointX="8.25" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ArriendoAutosDBModel.Pagos" Width="1.5" PointX="8.25" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="ArriendoAutosDBModel.Reservas" Width="1.5" PointX="6" PointY="1.5" IsExpanded="true" />
+        <AssociationConnector Association="ArriendoAutosDBModel.FK__CarritoDe__IdCar__4BAC3F29" ManuallyRouted="false" />
+        <AssociationConnector Association="ArriendoAutosDBModel.FK__DetalleRe__IdRes__5441852A" ManuallyRouted="false" />
+        <AssociationConnector Association="ArriendoAutosDBModel.FK__Pagos__IdReserva__5812160E" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="ArriendoAutosDBModel.Imagenes" Width="1.5" PointX="5.25" PointY="9.375" />
+        <EntityTypeShape EntityType="ArriendoAutosDBModel.Usuarios" Width="1.5" PointX="0.75" PointY="0.875" />
+        <AssociationConnector Association="ArriendoAutosDBModel.FK__Carrito__IdClien__45F365D31" />
+        <AssociationConnector Association="ArriendoAutosDBModel.FK__Reservas__IdClie__4F7CD00D1" />
+        <EntityTypeShape EntityType="ArriendoAutosDBModel.Autos" Width="1.5" PointX="3" PointY="6.5" />
+        <AssociationConnector Association="ArriendoAutosDBModel.FK__CarritoDe__IdAut__4CA06362" />
+        <AssociationConnector Association="ArriendoAutosDBModel.FK__DetalleRe__IdAut__5535A963" />
+        <AssociationConnector Association="ArriendoAutosDBModel.FK__ImagenesS__IdAut__4316F928" />
+        <EntityTypeShape EntityType="ArriendoAutosDBModel.DetalleFactura" Width="1.5" PointX="10.5" PointY="4.5" />
+        <EntityTypeShape EntityType="ArriendoAutosDBModel.Facturas" Width="1.5" PointX="8.25" PointY="1.125" />
+        <AssociationConnector Association="ArriendoAutosDBModel.FK_DetalleFactura_Auto" />
+        <AssociationConnector Association="ArriendoAutosDBModel.FK_DetalleFactura_Factura" />
+        <AssociationConnector Association="ArriendoAutosDBModel.FK_Facturas_Cliente" />
+        <AssociationConnector Association="ArriendoAutosDBModel.FK_Facturas_Reserva" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

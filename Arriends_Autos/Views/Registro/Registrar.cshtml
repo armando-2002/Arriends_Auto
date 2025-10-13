@@ -1,0 +1,194 @@
+﻿@model Arriends_Autos.Datos.Usuarios
+
+@{
+    ViewBag.Title = "Registro de Usuario";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <link href="@Url.Content("~/Content/Registrar.css")" rel="stylesheet" type="text/css" />
+}
+
+<div class="container registro-container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card registro-card">
+                <div class="card-header registro-card-header text-white">
+                    <h3 class="text-center mb-0">Registro de Usuario</h3>
+                </div>
+                <div class="card-body registro-card-body">
+                    <form id="registroForm" class="form-horizontal">
+                        @Html.AntiForgeryToken()
+
+                        <div id="mensajes"></div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group registro-form-group">
+                                    <label class="control-label registro-label">Nombres</label>
+                                    <input type="text" id="Nombres" name="Nombres" class="form-control registro-input" placeholder="Ingrese sus nombres" required>
+                                    <span class="text-danger" id="errorNombres"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group registro-form-group">
+                                    <label class="control-label registro-label">Apellidos</label>
+                                    <input type="text" id="Apellidos" name="Apellidos" class="form-control registro-input" placeholder="Ingrese sus apellidos" required>
+                                    <span class="text-danger" id="errorApellidos"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group registro-form-group">
+                                    <label class="control-label registro-label">Cédula</label>
+                                    <input type="text" id="Cedula" name="Cedula" class="form-control registro-input" placeholder="Ingrese su cédula" maxlength="20">
+                                    <span class="text-danger" id="errorCedula"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group registro-form-group">
+                                    <label class="control-label registro-label">Email</label>
+                                    <input type="email" id="Email" name="Email" class="form-control registro-input" placeholder="Ingrese su email" required>
+                                    <span class="text-danger" id="errorEmail"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group registro-form-group">
+                                    <label class="control-label registro-label">Teléfono</label>
+                                    <input type="text" id="Telefono" name="Telefono" class="form-control registro-input" placeholder="Ingrese su teléfono" maxlength="20">
+                                    <span class="text-danger" id="errorTelefono"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group registro-form-group">
+                                    <label class="control-label registro-label">Contraseña</label>
+                                    <input type="password" id="Clave" name="Clave" class="form-control registro-input" placeholder="Ingrese su contraseña" required>
+                                    <span class="text-danger" id="errorClave"></span>
+                                    <small class="form-text registro-text-muted">La contraseña es obligatoria</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group registro-form-group">
+                            <label class="control-label registro-label">Dirección</label>
+                            <textarea id="Direccion" name="Direccion" class="form-control registro-input" placeholder="Ingrese su dirección completa" rows="3"></textarea>
+                            <span class="text-danger" id="errorDireccion"></span>
+                        </div>
+
+                        <div class="form-group registro-form-group">
+                            <button type="submit" class="btn btn-primary registro-btn btn-block">
+                                <i class="fas fa-user-plus"></i> Registrarse
+                            </button>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <a href="@Url.Action("Index", "Home")" class="registro-link">
+                                <i class="fas fa-sign-in-alt"></i> ¿Ya tienes cuenta? Inicia sesión
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Validación en tiempo real de la cédula
+            $('#Cedula').on('blur', function () {
+                var cedula = $(this).val();
+                if (cedula.length > 0) {
+                    $.get('/api/usuarios/validar-cedula/' + cedula, function (data) {
+                        if (!data.disponible) {
+                            mostrarError($('#Cedula'), data.mensaje);
+                        } else {
+                            $('#Cedula').removeClass('is-invalid').addClass('is-valid');
+                            $('#Cedula').nextAll('.text-danger').remove();
+                        }
+                    });
+                }
+            });
+
+            // Validación en tiempo real del email
+            $('#Email').on('blur', function () {
+                var email = $(this).val();
+                if (email.length > 0) {
+                    $.get('/api/usuarios/validar-email/' + email, function (data) {
+                        if (!data.disponible) {
+                            mostrarError($('#Email'), data.mensaje);
+                        } else {
+                            $('#Email').removeClass('is-invalid').addClass('is-valid');
+                            $('#Email').nextAll('.text-danger').remove();
+                        }
+                    });
+                }
+            });
+
+            // Envío del formulario a la API
+            $('#registroForm').on('submit', function (e) {
+                e.preventDefault();
+
+                // Recoger datos del formulario
+                var usuario = {
+                    Nombres: $('#Nombres').val(),
+                    Apellidos: $('#Apellidos').val(),
+                    Cedula: $('#Cedula').val(),
+                    Email: $('#Email').val(),
+                    Telefono: $('#Telefono').val(),
+                    Direccion: $('#Direccion').val(),
+                    Clave: $('#Clave').val(),
+                    Rol: "Cliente",
+                    Estado: true
+
+                };
+
+                // Enviar a la API
+                $.ajax({
+                    url: '/api/usuarios',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(usuario),
+                    success: function (response) {
+                        mostrarMensaje('success', '¡Registro exitoso! ' + response.mensaje);
+                        $('#registroForm')[0].reset();
+                        $('.is-valid').removeClass('is-valid');
+                    },
+                    error: function (xhr) {
+                        var errorMessage = 'Error al registrar usuario';
+                        if (xhr.responseJSON && xhr.responseJSON.mensaje) {
+                            errorMessage = xhr.responseJSON.mensaje;
+                        }
+                        mostrarMensaje('danger', errorMessage);
+                    }
+                });
+            });
+
+            function mostrarError(input, mensaje) {
+                input.removeClass('is-valid').addClass('is-invalid');
+                input.nextAll('.text-danger').remove();
+                input.after('<div class="text-danger small mt-1">' + mensaje + '</div>');
+            }
+
+            function mostrarMensaje(tipo, mensaje) {
+                var alertClass = tipo === 'success' ? 'registro-alert registro-alert-success' : 'registro-alert registro-alert-danger';
+                $('#mensajes').html('<div class="alert ' + alertClass + ' alert-dismissible fade show" role="alert">' +
+                    mensaje +
+                    '<button type="button" class="close" data-dismiss="alert" aria-label="Close">' +
+                    '<span aria-hidden="true">&times;</span></button></div>');
+            }
+
+            // Limpiar validación al enfocar
+            $('#Cedula, #Email').on('focus', function () {
+                $(this).removeClass('is-invalid is-valid');
+                $(this).nextAll('.text-danger').remove();
+            });
+        });
+    </script>
+}
