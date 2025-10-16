@@ -152,6 +152,7 @@
     <Compile Include="Controllers\PrincipalController.cs" />
     <Compile Include="Controllers\RegistroController.cs" />
     <Compile Include="Controllers\ReservaController.cs" />
+    <Compile Include="Controllers\UsuarioController.cs" />
     <Compile Include="Datos\Autos.cs">
       <DependentUpon>ConexionBDD.tt</DependentUpon>
     </Compile>
@@ -235,6 +236,7 @@
     <Content Include="Content\Principal.css" />
     <Content Include="Content\Registrar.css" />
     <Content Include="Content\Reservas.css" />
+    <Content Include="Content\Usuario.css" />
     <Content Include="Datos\ConexionBDD.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>ConexionBDD.Context.cs</LastGenOutput>
@@ -292,11 +294,11 @@
     <Content Include="Views\Reserva\Reserva.cshtml" />
     <Content Include="Views\Auto\Auto.cshtml" />
     <Content Include="Views\Registro\Registrar.cshtml" />
+    <Content Include="Views\Usuario\Usuario.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Views\Carrito\" />
-    <Folder Include="Views\Categoria\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\bootstrap.rtl.min.css.map" />

@@ -15,12 +15,7 @@ namespace Arriend_Autos.Controllers.ApiControllers
     [RoutePrefix("api/usuarios")]
     public class UsuarioApiController : ApiController
     {
-        // Instancia del repositorio
         private readonly UsuarioRepositorio usuarioRepo = new UsuarioRepositorio();
-
-        // ==========================================
-        // GET: api/usuarios
-        // ==========================================
         [HttpGet]
         [Route("")]
         public IHttpActionResult ObtenerUsuarios()
@@ -31,10 +26,6 @@ namespace Arriend_Autos.Controllers.ApiControllers
 
             return Ok(usuarios);
         }
-
-        // ==========================================
-        // GET: api/usuarios/{id}
-        // ==========================================
         [HttpGet]
         [Route("{id:int}")]
         public IHttpActionResult ObtenerUsuarioPorId(int id)
@@ -45,10 +36,6 @@ namespace Arriend_Autos.Controllers.ApiControllers
 
             return Ok(usuario);
         }
-
-        // ==========================================
-        // POST: api/usuarios
-        // ==========================================
         [HttpPost]
         [Route("")]
         public IHttpActionResult CrearUsuario([FromBody] Usuarios usuario)
@@ -79,10 +66,6 @@ namespace Arriend_Autos.Controllers.ApiControllers
                 usuario = nuevoUsuario
             });
         }
-
-        // ==========================================
-        // PUT: api/usuarios/{id}
-        // ==========================================
         [HttpPut]
         [Route("{id:int}")]
         public IHttpActionResult ActualizarUsuario(int id, [FromBody] Usuarios usuario)
@@ -93,7 +76,6 @@ namespace Arriend_Autos.Controllers.ApiControllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            // Verificar que el usuario existe
             var usuarioExistente = usuarioRepo.ObtenerUsuarioPorId(id);
             if (usuarioExistente == null)
                 return NotFound();
@@ -102,9 +84,12 @@ namespace Arriend_Autos.Controllers.ApiControllers
             if (!ValidarCedulaUnica(usuario.Cedula, id))
                 return Content(HttpStatusCode.Conflict, new { mensaje = "La cédula ya está registrada por otro usuario" });
 
-            // Validar email único (excluyendo el usuario actual)
-            if (!ValidarEmailUnico(usuario.Email, id))
-                return Content(HttpStatusCode.Conflict, new { mensaje = "El email ya está registrado por otro usuario" });
+            // Validar que los datos obligatorios estén presentes
+            if (string.IsNullOrWhiteSpace(usuario.Nombres) ||
+                string.IsNullOrWhiteSpace(usuario.Apellidos))
+            {
+                return BadRequest("Los campos Nombres, Apellidos y Cédula son obligatorios");
+            }
 
             usuario.IdCliente = id;
             usuario.FechaRegistro = usuarioExistente.FechaRegistro; // Mantener fecha original

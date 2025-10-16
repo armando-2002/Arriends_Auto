@@ -6,6 +6,8 @@ namespace Arriends_Autos.Datos
     {
         public ArriendoAutosContext() : base("name=ArriendoAutosDB")
         {
+            this.Configuration.LazyLoadingEnabled = false;
+            this.Configuration.ProxyCreationEnabled = false;
         }
 
         public DbSet<Usuarios> Usuarios { get; set; }
