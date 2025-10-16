@@ -12,7 +12,7 @@
     {
         <div>
             <label>Usuario</label>
-           <input type="text" name="Cedula" class="form-control" />
+            <input type="text" name="Cedula" class="form-control" />
         </div>
 
         <div>
@@ -22,7 +22,12 @@
 
         <br />
         <button type="submit" class="btn btn-primary">Entrar</button>
-        
+        <div class="text-center mt-3">
+            <a href="@Url.Action("Registrar", "Registro")" class="registro-link">
+                <i class="fas fa-sign-in-alt"></i> ¿No tienes una cuenta? Regístrate ahora
+            </a>
+        </div>
+
         if (ViewBag.Error != null)
         {
             <p style="color:red">@ViewBag.Error</p>

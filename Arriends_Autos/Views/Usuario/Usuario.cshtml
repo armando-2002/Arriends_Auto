@@ -1,0 +1,510 @@
+﻿@model Arriends_Autos.Datos.Usuarios
+@{
+    ViewBag.Title = "Gestión de Usuarios";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <link href="@Url.Content("~/Content/Usuario.css")" rel="stylesheet" type="text/css" />
+}
+
+<div class="container usuarios-container">
+    <div class="card usuarios-card">
+        <div class="card-header usuarios-card-header">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h3 class="mb-0"><i class="fas fa-users"></i> Gestión de Usuarios</h3>
+                </div>
+                <div class="col-md-6 text-right">
+                    <button class="btn btn-light btn-sm" onclick="cargarUsuarios()">
+                        <i class="fas fa-sync-alt"></i> Refrescar página
+                    </button>
+                    <button class="btn btn-success btn-sm" onclick="mostrarModalCrear()">
+                        <i class="fas fa-plus"></i> Crear Usuario
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <!-- Barra de búsqueda y filtros -->
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <div class="input-group search-box">
+                        <input type="text" id="txtBuscar" class="form-control" placeholder="Buscar por cédula, nombre o email...">
+                        <div class="input-group-append">
+                            <button class="btn btn-outline-secondary" type="button" onclick="buscarUsuarios()">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 text-right">
+                    <select id="filtroRol" class="form-control form-control-sm d-inline-block w-auto" onchange="filtrarUsuarios()">
+                        <option value="">Todos los roles</option>
+                        <option value="Administrador">Administrador</option>
+                        <option value="Cliente">Cliente</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Mensajes -->
+            <div id="mensajes"></div>
+
+            <!-- Loading -->
+            <div id="loadingSpinner" class="loading-spinner">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="sr-only">Cargando...</span>
+                </div>
+                <p class="mt-2">Cargando usuarios...</p>
+            </div>
+
+            <!-- Tabla de usuarios -->
+            <div class="table-responsive">
+                <table class="table usuarios-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cédula</th>
+                            <th>Nombres</th>
+                            <th>Apellidos</th>
+                            <th>Email</th>
+                            <th>Teléfono</th>
+                            <th>Rol</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyUsuarios">
+                        <tr>
+                            <td colspan="9" class="no-data">Presione "Actualizar" para cargar los usuarios</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para Crear/Editar Usuario -->
+<!--<div class="modal fade" id="modalUsuario" tabindex="-1" role="dialog" aria-labelledby="modalUsuarioLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalUsuarioLabel">Crear Usuario</h5>
+                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="formUsuario">
+                    <input type="hidden" id="IdCliente" name="IdCliente" />-->
+<!-- Tus campos del formulario aquí (se mantienen igual) -->
+<!--<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            <label for="Nombres" class="control-label">Nombres *</label>
+            <input type="text" id="Nombres" name="Nombres" class="form-control" required>
+            <span class="text-danger" id="errorNombres"></span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label for="Apellidos" class="control-label">Apellidos *</label>
+            <input type="text" id="Apellidos" name="Apellidos" class="form-control" required>
+            <span class="text-danger" id="errorApellidos"></span>
+        </div>
+    </div>
+</div>-->
+<!-- ... resto de campos del formulario ... -->
+<!--</form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" onclick="guardarUsuario()">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>-->
+<!-- Modal para Crear/Editar Usuario -->
+<div class="modal fade" id="modalUsuario" tabindex="-1" role="dialog" aria-labelledby="modalUsuarioLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalUsuarioLabel">Crear Usuario</h5>
+                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="formUsuario">
+                    <input type="hidden" id="IdCliente" name="IdCliente" />
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="Nombres" class="control-label">Nombres *</label>
+                                <input type="text" id="Nombres" name="Nombres" class="form-control" required>
+                                <span class="text-danger" id="errorNombres"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="Apellidos" class="control-label">Apellidos *</label>
+                                <input type="text" id="Apellidos" name="Apellidos" class="form-control" required>
+                                <span class="text-danger" id="errorApellidos"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="Cedula" class="control-label">Cédula *</label>
+                                <input type="text" id="Cedula" name="Cedula" class="form-control" required>
+                                <span class="text-danger" id="errorCedula"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="Email" class="control-label">Email *</label>
+                                <input type="email" id="Email" name="Email" class="form-control" required>
+                                <span class="text-danger" id="errorEmail"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="Telefono" class="control-label">Teléfono</label>
+                                <input type="text" id="Telefono" name="Telefono" class="form-control">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="Rol" class="control-label">Rol *</label>
+                                <select id="Rol" name="Rol" class="form-control" required>
+                                    <option value="">Seleccionar Rol</option>
+                                    <option value="Cliente">Cliente</option>
+                                    <option value="Administrador">Administrador</option>
+                                </select>
+                                <span class="text-danger" id="errorRol"></span>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="form-group">
+                        <div class="form-check">
+                            <input type="checkbox" id="Estado" name="Estado" class="form-check-input">
+                            <label for="Estado" class="form-check-label">Usuario Activo</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Direccion" class="control-label">Dirección</label>
+                        <input type="text" id="Direccion" name="Direccion" class="form-control">
+                    </div>
+
+                    <!-- Campo para contraseña (solo en crear o si se cambia) -->
+                    <div class="form-group">
+                        <label for="Clave" class="control-label">Contraseña</label>
+                        <input type="password" id="Clave" name="Clave" class="form-control" placeholder="Dejar vacío para mantener la actual">
+                    </div>
+
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" onclick="guardarUsuario()">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Confirmación para Eliminar -->
+<div class="modal fade" id="modalConfirmarEliminar" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirmar Eliminación</h5>
+                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                ¿Está seguro de que desea eliminar este usuario?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-danger" onclick="confirmarEliminar()">Eliminar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let usuarios = [];
+        let usuarioAEliminar = null;
+
+        $(document).ready(function () {
+            cargarUsuarios();
+        });
+
+        // ========== LLAMADAS DIRECTAS A TUS APIS ==========
+
+        function cargarUsuarios() {
+            mostrarLoading(true);
+
+            $.get('/api/usuarios')
+                .done(function (data) {
+                    usuarios = data;
+                    mostrarUsuarios();
+                    mostrarMensaje('success', `Se cargaron ${usuarios.length} usuarios.`);
+                })
+                .fail(function (xhr) {
+                    mostrarMensaje('danger', 'Error al cargar usuarios.');
+                })
+                .always(function () {
+                    mostrarLoading(false);
+                });
+        }
+
+        function mostrarModalCrear() {
+            $('#modalUsuarioLabel').text('Crear Usuario');
+            $('#formUsuario')[0].reset();
+            $('#IdCliente').val('');
+            $('#modalUsuario').modal('show');
+        }
+
+        function editarUsuario(id) {
+            $.get(`/api/usuarios/${id}`)
+                .done(function (usuario) {
+                    $('#modalUsuarioLabel').text('Editar Usuario');
+                    $('#IdCliente').val(usuario.IdCliente);
+                    $('#Nombres').val(usuario.Nombres);
+                    $('#Apellidos').val(usuario.Apellidos);
+                    $('#Cedula').val(usuario.Cedula);
+                    $('#Email').val(usuario.Email);
+                    $('#Telefono').val(usuario.Telefono);
+                    $('#Direccion').val(usuario.Direccion);
+                    $('#Rol').val(usuario.Rol);
+                    $('#Estado').prop('checked', usuario.Estado);
+                    $('#modalUsuario').modal('show');
+                })
+                .fail(function () {
+                    mostrarMensaje('danger', 'Error al cargar usuario.');
+                });
+        }
+
+        function guardarUsuario() {
+            const usuario = {
+                IdCliente: parseInt($('#IdCliente').val()) || 0,
+                Nombres: $('#Nombres').val(),
+                Apellidos: $('#Apellidos').val(),
+                Cedula: $('#Cedula').val(),
+                Email: $('#Email').val(),
+                Telefono: $('#Telefono').val(),
+                Direccion: $('#Direccion').val(),
+                Rol: $('#Rol').val(),
+                Estado: $('#Estado').is(':checked'),
+                Clave: $('#Clave').val()
+            };
+
+            const metodo = usuario.IdCliente ? 'PUT' : 'POST';
+            const url = usuario.IdCliente ? `/api/usuarios/${usuario.IdCliente}` : '/api/usuarios';
+
+            $.ajax({
+                url: url,
+                type: metodo,
+                contentType: 'application/json',
+                data: JSON.stringify(usuario),
+                success: function (response) {
+                    $('#modalUsuario').modal('hide');
+                    cargarUsuarios();
+                    mostrarMensaje('success', response.mensaje || 'Usuario guardado.');
+                },
+                error: function (xhr) {
+                    const error = xhr.responseJSON?.mensaje || 'Error al guardar.';
+                    mostrarMensaje('danger', error);
+                }
+            });
+        }
+
+        function solicitarEliminar(id) {
+            usuarioAEliminar = id;
+            $('#modalConfirmarEliminar').modal('show');
+        }
+
+        function confirmarEliminar() {
+            if (!usuarioAEliminar) return;
+
+            $.ajax({
+                url: `/api/usuarios/${usuarioAEliminar}`,
+                type: 'DELETE',
+                success: function (response) {
+                    $('#modalConfirmarEliminar').modal('hide');
+                    cargarUsuarios();
+                    mostrarMensaje('success', response || 'Usuario eliminado.');
+                },
+                error: function () {
+                    $('#modalConfirmarEliminar').modal('hide');
+                    mostrarMensaje('danger', 'Error al eliminar.');
+                }
+            });
+        }
+
+        // ========== FUNCIONES DE UI ==========
+
+        function mostrarUsuarios() {
+            const tbody = $('#tbodyUsuarios');
+            tbody.empty();
+
+            if (usuarios.length === 0) {
+                tbody.html('<tr><td colspan="9" class="no-data">No hay usuarios</td></tr>');
+                return;
+            }
+
+            usuarios.forEach(usuario => {
+                const fila = `
+                            <tr>
+                                <td>${usuario.IdCliente}</td>
+                                <td>${usuario.Cedula || 'N/A'}</td>
+                                <td>${usuario.Nombres}</td>
+                                <td>${usuario.Apellidos}</td>
+                                <td>${usuario.Email}</td>
+                                <td>${usuario.Telefono || 'N/A'}</td>
+                                <td><span class="role-badge role-${usuario.Rol.toLowerCase()}">${usuario.Rol}</span></td>
+                                <td class="${usuario.Estado ? 'status-active' : 'status-inactive'}">
+                                    ${usuario.Estado ? 'Activo' : 'Inactivo'}
+                                </td>
+                                <td>
+                                    <button class="btn btn-warning btn-sm btn-action" onclick="editarUsuario(${usuario.IdCliente})">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-danger btn-sm btn-action" onclick="solicitarEliminar(${usuario.IdCliente})">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+                tbody.append(fila);
+            });
+        }
+
+        function buscarUsuarios() {
+            const texto = $('#txtBuscar').val().toLowerCase();
+            const usuariosFiltrados = usuarios.filter(u =>
+                (u.Cedula && u.Cedula.toLowerCase().includes(texto)) ||
+                u.Nombres.toLowerCase().includes(texto) ||
+                u.Apellidos.toLowerCase().includes(texto) ||
+                u.Email.toLowerCase().includes(texto)
+            );
+            mostrarUsuariosFiltrados(usuariosFiltrados);
+        }
+
+        function filtrarUsuarios() {
+            const rol = $('#filtroRol').val();
+            const usuariosFiltrados = rol ? usuarios.filter(u => u.Rol === rol) : usuarios;
+            mostrarUsuariosFiltrados(usuariosFiltrados);
+        }
+
+        function mostrarUsuariosFiltrados(usuariosFiltrados) {
+            const tbody = $('#tbodyUsuarios');
+            tbody.empty();
+
+            if (usuariosFiltrados.length === 0) {
+                tbody.html('<tr><td colspan="9" class="no-data">No se encontraron usuarios</td></tr>');
+                return;
+            }
+
+            usuariosFiltrados.forEach(usuario => {
+                const fila = `
+                            <tr>
+                                <td>${usuario.IdCliente}</td>
+                                <td>${usuario.Cedula || 'N/A'}</td>
+                                <td>${usuario.Nombres}</td>
+                                <td>${usuario.Apellidos}</td>
+                                <td>${usuario.Email}</td>
+                                <td>${usuario.Telefono || 'N/A'}</td>
+                                <td><span class="role-badge role-${usuario.Rol.toLowerCase()}">${usuario.Rol}</span></td>
+                                <td class="${usuario.Estado ? 'status-active' : 'status-inactive'}">
+                                    ${usuario.Estado ? 'Activo' : 'Inactivo'}
+                                </td>
+                                <td>
+                                    <button class="btn btn-warning btn-sm btn-action" onclick="editarUsuario(${usuario.IdCliente})">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-danger btn-sm btn-action" onclick="solicitarEliminar(${usuario.IdCliente})">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+                tbody.append(fila);
+            });
+        }
+
+        function mostrarLoading(mostrar) {
+            mostrar ? $('#loadingSpinner').show() : $('#loadingSpinner').hide();
+        }
+
+        //function mostrarMensaje(tipo, mensaje) {
+        //    const alertClass = tipo === 'success' ? 'alert-success' : 'alert-danger';
+        //    $('#mensajes').html(`
+        //                <div class="alert ${alertClass} alert-dismissible fade show">
+        //                    ${mensaje}
+        //                    <button type="button" class="close" data-dismiss="alert">
+        //                        <span>&times;</span>
+        //                    </button>
+        //                </div>
+        //            `);
+        //}
+    //    function mostrarMensaje(tipo, mensaje, duracion = 4000) {
+    //        // Remover mensajes anteriores
+    //        $('#mensajes').empty();
+
+    //        const alertClass = tipo === 'success' ? 'alert-success' : 'alert-danger';
+    //        const icono = tipo === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+
+    //        const mensajeHTML = `
+    //    <div class="alert ${alertClass} alert-dismissible fade show alert-toast" role="alert">
+    //        <i class="fas ${icono} mr-2"></i>
+    //        ${mensaje}
+    //        <button type="button" class="close" data-dismiss="alert">
+    //            <span>&times;</span>
+    //        </button>
+    //    </div>
+    //`;
+    //        $('#mensajes').html(mensajeHTML);
+    //        setTimeout(() => {
+    //            $('.alert-toast').alert('close');
+    //        }, duracion);
+        //    }
+    function mostrarMensaje(tipo, mensaje, duracion = 4000) {
+    // Remover mensajes anteriores
+    $('.alert-floating-center').remove();
+
+    const alertClass = tipo === 'success' ? 'alert-success' : 'alert-danger';
+    const icono = tipo === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+    const bgColor = tipo === 'success' ? '#d4edda' : '#f8d7da';
+
+    const mensajeHTML = `
+        <div class="alert ${alertClass} alert-dismissible fade show alert-floating-center" role="alert" 
+             style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999; min-width: 300px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+            <i class="fas ${icono} mr-2"></i>
+            ${mensaje}
+            <button type="button" class="close" data-bs-dismiss="alert">
+                <span>&times;</span>
+            </button>
+        </div>
+    `;
+    
+    $('body').append(mensajeHTML);
+    
+    // Auto-ocultar después del tiempo especificado
+    setTimeout(() => {
+        $('.alert-floating-center').alert('close');
+    }, duracion);
+}
+    </script>
+}
